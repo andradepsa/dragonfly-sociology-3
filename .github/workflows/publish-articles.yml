@@ -1,0 +1,19 @@
+name: Publish Dragonfly articles
+on:
+  push:
+    branches: [main]
+    paths: ['article-inbox/*.json']
+  workflow_dispatch:
+  repository_dispatch:
+    types: [dragonfly-article]
+permissions:
+  contents: write
+concurrency:
+  group: dragonfly-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    uses: andradepsa/dragonfly/.github/workflows/publish-articles.yml@main
+    permissions:
+      contents: write
+    secrets: inherit
